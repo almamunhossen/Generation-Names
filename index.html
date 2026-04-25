@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generation Names by Birth Year</title>
+    <link rel="icon" href="Generation.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome CDN (v6) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <h1>Generation Names by Birth Year</h1>
+        <div class="mode-toggle">
+            <label class="switch">
+                <input type="checkbox" id="modeSwitch">
+                <span class="slider"></span>
+            </label>
+            <span id="modeLabel">Light Mode</span>
+        </div>
+        <div class="input-group">
+            <input type="number" id="birthYear" placeholder="Enter your birth year..." min="1883" max="2159">
+            <button onclick="findGeneration()">Find Generation</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <script src="script.js"></script>
+
+    <footer class="footer-pro">
+        <div class="footer-content">
+            <span class="footer-title">&copy; <samp id="yearAutoUpdate">2024</samp> Generation Names</span>
+            <span class="footer-divider">|</span>
+            <span class="footer-dev">Developed with 
+                <i class="fas fa-heart heart-animate"></i>
+                <a href="https://www.almamunhossen.com" target="_blank">by Al Mamun Hossen</a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

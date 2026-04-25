@@ -1,0 +1,208 @@
+/* --- Pro Footer Styles --- */
+.footer-pro {
+    width: 100%;
+    background: linear-gradient( var(--primary));
+    color: #fff;
+    padding: 1.2rem 0 1.1rem 0;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 0 -2px 16px rgba(108,99,255,0.10);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+}
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+}
+.footer-title {
+    font-weight: 600;
+}
+.footer-divider {
+    opacity: 0.5;
+    font-size: 1.1em;
+}
+.footer-dev {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.footer-dev a {
+    color: #fff;
+    text-decoration: underline;
+    font-weight: 500;
+    margin-left: 0.2rem;
+    transition: color 0.2s;
+}
+.footer-dev a:hover {
+    color: #222;
+}
+.heart-animate {
+    color: #ff4b6e;
+    animation: beat 1.2s infinite;
+    margin: 0 0.2rem;
+}
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.2); }
+    40% { transform: scale(0.95); }
+    60% { transform: scale(1.1); }
+    80% { transform: scale(0.98); }
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+:root {
+    --bg: #f6f8fa;
+    --text: #222;
+    --primary: #6c63ff;
+    --input-bg: #fff;
+    --input-border: #ccc;
+    --card-bg: #fff;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+body.dark {
+    --bg: #181a1b;
+    --text: #f6f8fa;
+    --primary: #6c63ff;
+    --input-bg: #23272f;
+    --input-border: #444;
+    --card-bg: #23272f;
+    --shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: var(--card-bg);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 2.5rem 2rem 2rem 2rem;
+    text-align: center;
+}
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin: 2rem 0 1.5rem 0;
+}
+.input-group input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s;
+}
+.input-group input:focus {
+    border-color: var(--primary);
+}
+.input-group button {
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.input-group button:hover {
+    background: #554ee0;
+}
+#result {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    min-height: 2.5rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--primary) 0%, #a1c4fd 100%);
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(108,99,255,0.10);
+    padding: 1.2rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(.4,0,.2,1), transform 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+#result.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#result i {
+    font-size: 2.1rem;
+    animation: pop 0.6s cubic-bezier(.4,0,.2,1);
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.10));
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.mode-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--primary);
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
